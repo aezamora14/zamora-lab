@@ -1,0 +1,48 @@
+# Checks PubMed once a week for new papers and, when it finds any, opens a
+# pull request that adds them to the website. Nothing is published until the
+# pull request is merged.
+name: Update publications
+
+on:
+  schedule:
+    - cron: "0 15 * * 1"        # Mondays, 15:00 UTC (early morning in California)
+  workflow_dispatch:             # also lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-publications
+  cancel-in-progress: false
+
+jobs:
+  check-pubmed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Look for new papers on PubMed
+        run: python3 scripts/update_publications.py
+
+      - name: Open or refresh the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- assets/site-data.js; then
+            echo "No new publications."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B publications-update
+          git add assets/site-data.js
+          git commit -m "Add new publications from PubMed"
+          git push --force origin publications-update
+          if [ -n "$(gh pr list --head publications-update --state open --json number --jq '.[].number')" ]; then
+            gh pr edit publications-update --body-file new-publications.md
+          else
+            gh pr create --base main --head publications-update \
+              --title "New publications from PubMed" \
+              --body-file new-publications.md
+          fi

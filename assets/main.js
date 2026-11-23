@@ -16,7 +16,8 @@
   });
 
   /* ── Stats ─────────────────────────────────────────────────────────── */
-  $("#stats").innerHTML = (D.stats || []).map((s) => `<li><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></li>`).join("");
+  const statValue = (s) => s.count === "publications" ? (D.publications || []).length + (D.bookChapters || []).length : s.value;
+  $("#stats").innerHTML = (D.stats || []).map((s) => `<li><strong>${esc(statValue(s))}</strong><span>${esc(s.label)}</span></li>`).join("");
 
   /* ── Mission: italicise the last clause for emphasis ───────────────── */
   (function () {

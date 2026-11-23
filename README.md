@@ -13,6 +13,8 @@ assets/main.js        renders the content from site-data.js
 assets/favicon.svg    browser-tab icon
 images/               portraits and figures
 images/gallery/       lab photos shown in the Gallery section
+scripts/              weekly PubMed check (see "Automatic publication updates")
+.github/workflows/    schedule for that check
 .nojekyll             tells GitHub Pages to serve files exactly as-is
 ```
 
@@ -73,6 +75,23 @@ Add an object to the **top** of the `publications` array:
 Names listed in `highlightAuthors` (Zamora AE, Schmeling JL, and the alumni
 who appear on lab papers) are shown in bold in every author list — add new
 lab members there.
+
+### Automatic publication updates
+
+Every Monday, GitHub runs `scripts/update_publications.py`, which searches
+PubMed for `Zamora AE[Author]`. If it finds papers that are not on the site
+yet, it opens a pull request titled **New publications from PubMed** listing
+them. Open the pull request on GitHub and click **Merge pull request** to
+publish; nothing changes on the site until you do.
+
+- To check right away instead of waiting for Monday: **Actions → Update
+  publications → Run workflow**.
+- If a suggested paper is not yours, close the pull request and add the
+  paper's PubMed ID to `scripts/publications-ignore.txt`.
+- New entries use PubMed's wording. Edit them in `assets/site-data.js`
+  whenever you like; existing entries are never overwritten.
+- After merging on GitHub, run `git pull` in your local copy before making
+  other changes.
 
 ### Adding lab photos
 

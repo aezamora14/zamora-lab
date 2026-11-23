@@ -28,10 +28,10 @@ window.ZAMORA_LAB_DATA = {
     intro: "The Zamora Lab studies the immune- and tumor-centric mechanisms that shape effective antitumor responses. We combine cellular engineering with multi-omic and single-cell technologies to understand immune recognition, treatment response, and therapeutic resistance—and to translate those insights into personalized cancer immunotherapies.",
     mission: "Connect immune-cell specificity, molecular state, and directly measured function to understand why cancer immunotherapies succeed—or fail.",
     links: {
-      bibliography: "https://www.ncbi.nlm.nih.gov/myncbi/collections/mybibliography/",
+      bibliography: "https://scholar.google.com/citations?hl=en&user=4VNY2aoAAAAJ&view_op=list_works&sortby=pubdate",
       linkedin: "https://www.linkedin.com/in/anthony-zamora-65b9546b",
       pubmed: "https://pubmed.ncbi.nlm.nih.gov/?term=Zamora+AE%5BAuthor%5D&sort=date",
-      facultyProfile: "https://immunology.ucdavis.edu/people/anthony-zamora",
+      facultyProfile: "https://health.ucdavis.edu/internal-medicine/team/73759/anthony-zamora-immunology-cancer-sacramento",
       gradGroup: "https://immunology.ucdavis.edu/",
       github: "https://github.com/aezamora14"
     }
@@ -40,7 +40,7 @@ window.ZAMORA_LAB_DATA = {
   /* ── At-a-glance figures shown under the hero ─────────────────────── */
   stats: [
     { value: "5", label: "Research programs" },
-    { value: "35", label: "Peer-reviewed papers & chapters" },
+    { value: "36", count: "publications", label: "Peer-reviewed papers & chapters" },  // counted automatically from the lists below
     { value: "2013", label: "First publication in the field" },
     { value: "2025", label: "Lab established at UC Davis" }
   ],
@@ -123,7 +123,7 @@ window.ZAMORA_LAB_DATA = {
       bio: "Dr. Zamora is a cancer immunologist whose work spans NK-cell and T-cell biology, neoantigen recognition, cellular engineering, and single-cell immune profiling. He trained in Immunology at UC Davis with William J. Murphy and completed postdoctoral training with Paul G. Thomas at St. Jude Children's Research Hospital before joining the Medical College of Wisconsin faculty and returning to UC Davis in 2025.",
       image: "images/anthony-zamora.webp",
       links: [
-        { label: "UC Davis profile", href: "https://immunology.ucdavis.edu/people/anthony-zamora" },
+        { label: "UC Davis profile", href: "https://health.ucdavis.edu/internal-medicine/team/73759/anthony-zamora-immunology-cancer-sacramento" },
         { label: "LinkedIn", href: "https://www.linkedin.com/in/anthony-zamora-65b9546b" },
         { label: "Email", href: "mailto:aezamora@health.ucdavis.edu" }
       ]
@@ -217,6 +217,7 @@ window.ZAMORA_LAB_DATA = {
 
   /* ── Publications (from PubMed, newest first) ─────────────────────── */
   publications: [
+    { year: 2026, type: "article", title: "Early fate bias and TCR sequence shape CD8+ T cell differentiation and expansion", authors: "Brown RJ, Chen Y, Lin S, Shen J, Kasmani MY, Attanasio J, de Menezes MN, Khatun A, Zhu A, Parish IA, Joshi NS, Zamora AE, Cui W", journal: "Journal of Experimental Medicine", pmid: "43012749", doi: "10.1084/jem.20261099" },
     { year: 2026, type: "article", title: "Chronic xenogeneic GVHD after CAR T cell therapy limits long-term safety assessment of CAR effects using NSG mouse model", authors: "Firoz WA, Sheng MK, Ruivo P, Vick LV, Collins CP, Nielsen RN, Shah RK, Khuat LT, Xiong Y, Dave M, Judge SJ, Canter RJ, Monjazeb AM, Blazar BR, Zamora AE, Murphy WJ", journal: "Blood Advances", pmid: "42566762", doi: "10.1182/bloodadvances.2025019559" },
     { year: 2026, type: "article", title: "Intrinsic tumor cell line immunogenicity may drive CAR-independent T cell responses and confound CAR T cell preclinical modeling", authors: "Sheng MK, Firoz WA, Loi K, Vick LV, Collins CP, Nielsen RN, Schmeling JL, Gulati S, Judge SJ, Canter RJ, Monjazeb AM, Zamora AE, Murphy WJ", journal: "Journal for ImmunoTherapy of Cancer", pmid: "42493214", doi: "10.1136/jitc-2026-015074", pmc: "PMC13404409" },
     { year: 2026, type: "review", title: "The Immune Biology of the Adrenal Gland Microenvironment and Its Role in Metastatic Progression", authors: "Liu NM, Sholevar CJ, Karimzadeh M, Uppuluri J, Van Dongen C, Graves CE, Campbell MJ, Zamora AE, Judge SJ, Canter RJ", journal: "International Journal of Molecular Sciences", pmid: "41683577", doi: "10.3390/ijms27031153", pmc: "PMC12897121" },
@@ -294,6 +295,7 @@ window.ZAMORA_LAB_DATA = {
 
   /* ── News (optional). Newest first. Leave empty [] to hide. ───────── */
   news: [
+    { date: "2026-11", text: "New paper in the Journal of Experimental Medicine: early fate bias and TCR sequence shape CD8+ T cell differentiation and expansion." },
     { date: "2026-08", text: "New paper in Blood Advances on chronic xenogeneic GVHD limiting long-term CAR-T safety assessment in NSG mice." },
     { date: "2026-07", text: "Our study on intrinsic tumor cell line immunogenicity confounding CAR-T preclinical models is out in the Journal for ImmunoTherapy of Cancer." },
     { date: "2025-10", text: "SATB1 as a key regulator of quiescence in stem-like CD8+ T cells published in Nature Immunology." },
